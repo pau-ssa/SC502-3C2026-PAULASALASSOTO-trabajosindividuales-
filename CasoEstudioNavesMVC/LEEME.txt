@@ -1,8 +1,8 @@
-UNIVERSIDAD FIDÉLITAS | SC-502 Ambiente Web Cliente/Servidor
-CASO DE ESTUDIO #2 
+# UNIVERSIDAD FIDÉLITAS | SC-502 Ambiente Web Cliente/Servidor # 
+# # # CASO DE ESTUDIO #2 # # # 
 Estudiante: Maria Paula Salas Soto
 
-INSTALACIÓN (XAMPP en Windows)
+# INSTALACIÓN (XAMPP en Windows)
 1. Extraiga el ZIP y copie la carpeta CasoEstudioNavesMVC en C:\xampp\htdocs\.
    Verifique que no quede una carpeta repetida dentro de otra con el mismo nombre.
 2. Abra XAMPP Control Panel e inicie Apache y MySQL.
@@ -19,7 +19,7 @@ INSTALACIÓN (XAMPP en Windows)
    Usuario: estudiante
    Contraseña: Fidelitas2026!
 
-COSAS QUE AGREGUE/CAMBIE
+# COSAS QUE AGREGUE/CAMBIE
 - Sesiones: el login válido crea la sesión (regenera el ID y guarda
   solo id y usuario, nunca la contraseña). 
   Las vistas sin sesión redirigen al login; 
@@ -32,7 +32,7 @@ COSAS QUE AGREGUE/CAMBIE
   caracteres. La fecha de salida la registra la bdd. 
 
 
-ARCHIVOS NUEVOS
+# ARCHIVOS NUEVOS
 -app/Core/Auth.php > Sesión: login, logout y control de acceso.
 -app/Core/Csrf.php  > Token CSRF para solicitudes POST.
 -app/Core/Response.php > Respuestas JSON para las rutas asíncronas.
@@ -44,7 +44,7 @@ ARCHIVOS NUEVOS
 -public/assets/js/asignacion-mision.js > Eventos, validaciones y envío de la misión.
 -database/02_naves.sql >  Base, tabla, datos iniciales y procedimientos.
 
-ARCHIVOS CAMBIADOS
+# ARCHIVOS CAMBIADOS
 -app/bootstrap.php, public/index.php (rutas y tipo de acceso), 
 -app/Core/Router.php (control de acceso y CSRF centralizados), 
 -app/Models/LoginModel.php,
@@ -56,7 +56,7 @@ ARCHIVOS CAMBIADOS
 -app/Views/errors/error.php 
 -public/assets/css/app.css
 
-RUTAS DE LA APLICACIÓN (index.php?route=...)
+# RUTAS DE LA APLICACIÓN (index.php?route=...)
 login               GET/POST  Inicio de sesión (público).
 logout              POST      Cierre de sesión.
 dashboard           GET       Panel principal (requiere sesión).
@@ -66,7 +66,7 @@ naves/listar        GET       JSON: naves filtradas por estado y nombre.
 naves/disponibles   GET       JSON: naves con estado Disponible.
 naves/asignar       POST      JSON: asigna la misión (requiere token CSRF).
 
-SOLUCIÓN DE PROBLEMAS
+# SOLUCIÓN DE PROBLEMAS
 - Diagnóstico en "Pendiente": verifique que MySQL esté iniciado y que se
   importaron ambos scripts.
 - "MySQL shutdown unexpectedly": revise que el puerto 3306 no esté ocupado por
@@ -76,6 +76,6 @@ SOLUCIÓN DE PROBLEMAS
 - Los cambios en JavaScript no se reflejan: recargue con Ctrl+F5 o use una
   ventana de incógnito/// ESTA ME PASO UN PAR DE VECES 
 
-ALCANCE
+# ALCANCE
 Se implementa el manejo de sesiones y los módulos de consulta de naves y
 asignación de misión. 
