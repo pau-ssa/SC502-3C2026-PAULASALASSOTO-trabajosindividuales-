@@ -1,0 +1,81 @@
+UNIVERSIDAD FIDÉLITAS | SC-502 Ambiente Web Cliente/Servidor
+CASO DE ESTUDIO #2 
+Estudiante: Maria Paula Salas Soto
+
+INSTALACIÓN (XAMPP en Windows)
+1. Extraiga el ZIP y copie la carpeta CasoEstudioNavesMVC en C:\xampp\htdocs\.
+   Verifique que no quede una carpeta repetida dentro de otra con el mismo nombre.
+2. Abra XAMPP Control Panel e inicie Apache y MySQL.
+3. Entre a http://localhost/phpmyadmin/ e importe los scripts EN ESTE ORDEN
+     1- database/01_autenticacion_base.sql  
+     2- database/02_naves.sql
+4. Revise config/database.php si su usuario, contraseña o puerto MySQL difieren.
+   No cambie el valor 'database'=>'CasoEstudioNavesAuth': la base de naves
+   se indica en app/Models/NavesModel.php.
+5. Abra http://localhost/CasoEstudioNavesMVC/public/diagnostico.php.
+   Todas las comprobaciones deben indicar Correcto.
+6. Abra la aplicación:
+   URL de acceso: http://localhost/CasoEstudioNavesMVC/
+   Usuario: estudiante
+   Contraseña: Fidelitas2026!
+
+COSAS QUE AGREGUE/CAMBIE
+- Sesiones: el login válido crea la sesión (regenera el ID y guarda
+  solo id y usuario, nunca la contraseña). 
+  Las vistas sin sesión redirigen al login; 
+  las solicitudes asíncronas sin sesión reciben un error 401 en JSON.
+  "Cerrar sesión" (menú) destruye la sesión y su cookie.
+- CSRF en todas las solicitudes POST (login, logout y asignación).
+- Consulta de naves (menú "Consulta de naves"): listado desde MySQL
+- Asignación de misión (menú "Asignar misión"): dropdown/opciones para seleccionar
+  cargado solo con naves Disponibles, campos de piloto y destino son obligatorios, máximo 50
+  caracteres. La fecha de salida la registra la bdd. 
+
+
+ARCHIVOS NUEVOS
+-app/Core/Auth.php > Sesión: login, logout y control de acceso.
+-app/Core/Csrf.php  > Token CSRF para solicitudes POST.
+-app/Core/Response.php > Respuestas JSON para las rutas asíncronas.
+-app/Models/NavesModel.php > Invocación de los procedimientos almacenados.
+-app/Controllers/NavesController.php > Validación, coordinación y respuestas de ambos módulos.
+-app/Views/naves/consulta.php > Interfaz de consulta.
+-app/Views/naves/asignacion.php >  Formulario de asignación de misión.
+-public/assets/js/consulta-naves.js > Eventos, filtros, búsqueda y renderizado.
+-public/assets/js/asignacion-mision.js > Eventos, validaciones y envío de la misión.
+-database/02_naves.sql >  Base, tabla, datos iniciales y procedimientos.
+
+ARCHIVOS CAMBIADOS
+-app/bootstrap.php, public/index.php (rutas y tipo de acceso), 
+-app/Core/Router.php (control de acceso y CSRF centralizados), 
+-app/Models/LoginModel.php,
+-app/Controllers/LoginController.php, 
+-app/Controllers/DashboardController.php,
+-app/Views/layouts/layout.php (menú y cierre de sesión), 
+-app/Views/login/login.php,
+-app/Views/dashboard/dashboard.php, 
+-app/Views/errors/error.php 
+-public/assets/css/app.css
+
+RUTAS DE LA APLICACIÓN (index.php?route=...)
+login               GET/POST  Inicio de sesión (público).
+logout              POST      Cierre de sesión.
+dashboard           GET       Panel principal (requiere sesión).
+naves               GET       Vista de consulta (requiere sesión).
+naves/asignacion    GET       Vista de asignación (requiere sesión).
+naves/listar        GET       JSON: naves filtradas por estado y nombre.
+naves/disponibles   GET       JSON: naves con estado Disponible.
+naves/asignar       POST      JSON: asigna la misión (requiere token CSRF).
+
+SOLUCIÓN DE PROBLEMAS
+- Diagnóstico en "Pendiente": verifique que MySQL esté iniciado y que se
+  importaron ambos scripts.
+- "MySQL shutdown unexpectedly": revise que el puerto 3306 no esté ocupado por
+  otro servicio MySQL de Windows.
+- Error 403 al iniciar sesión: recargue la página de login (Ctrl+F5) para
+  obtener un token nuevo.
+- Los cambios en JavaScript no se reflejan: recargue con Ctrl+F5 o use una
+  ventana de incógnito/// ESTA ME PASO UN PAR DE VECES 
+
+ALCANCE
+Se implementa el manejo de sesiones y los módulos de consulta de naves y
+asignación de misión. 
